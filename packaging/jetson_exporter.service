@@ -1,0 +1,17 @@
+[Unit]
+Description=Prometheus exporter for NVIDIA Jetson hardware metrics
+Documentation=https://github.com/raidyn-ai/jetson_exporter
+After=network-online.target
+
+[Service]
+User=jetson_exporter
+ExecStart=/usr/bin/jetson_exporter
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# No PrivateDevices: NVML (GPU load on Thor) needs the NVIDIA device nodes.
+
+[Install]
+WantedBy=multi-user.target

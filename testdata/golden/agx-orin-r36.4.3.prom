@@ -1,0 +1,66 @@
+# HELP jetson_collector_success Whether the collector's last collection succeeded (1) or failed (0).
+# TYPE jetson_collector_success gauge
+jetson_collector_success{collector="board"} 1
+jetson_collector_success{collector="engine"} 1
+jetson_collector_success{collector="fan"} 1
+jetson_collector_success{collector="gpu"} 1
+jetson_collector_success{collector="power"} 1
+jetson_collector_success{collector="powermode"} 1
+jetson_collector_success{collector="thermal"} 1
+# HELP jetson_engine_frequency_hertz Current clock of a hardware engine (video, image, vision) by its devfreq device.
+# TYPE jetson_engine_frequency_hertz gauge
+jetson_engine_frequency_hertz{device="15340000.vic",engine="vic"} 7.296e+08
+jetson_engine_frequency_hertz{device="15380000.nvjpg",engine="nvjpg"} 7.296e+08
+jetson_engine_frequency_hertz{device="15480000.nvdec",engine="nvdec"} 9.984e+08
+jetson_engine_frequency_hertz{device="154c0000.nvenc",engine="nvenc"} 9.984e+08
+jetson_engine_frequency_hertz{device="15540000.nvjpg",engine="nvjpg"} 7.296e+08
+jetson_engine_frequency_hertz{device="15a50000.ofa",engine="ofa"} 7.808e+08
+# HELP jetson_fan_rpm Fan speed from its tachometer.
+# TYPE jetson_fan_rpm gauge
+jetson_fan_rpm{fan="pwmfan"} 819
+# HELP jetson_fan_speed_ratio Fan PWM duty cycle (0-1).
+# TYPE jetson_fan_speed_ratio gauge
+jetson_fan_speed_ratio{fan="pwmfan"} 0.19215686274509805
+# HELP jetson_gpu_frequency_hertz GPU clock: current, min and max.
+# TYPE jetson_gpu_frequency_hertz gauge
+jetson_gpu_frequency_hertz{state="current"} 1.3005e+09
+jetson_gpu_frequency_hertz{state="max"} 1.3005e+09
+jetson_gpu_frequency_hertz{state="min"} 1.3005e+09
+# HELP jetson_gpu_load_ratio GPU load (0-1); 0 while the GPU is powered down.
+# TYPE jetson_gpu_load_ratio gauge
+jetson_gpu_load_ratio 0
+# HELP jetson_gpu_powered Whether the GPU is powered (1) or powered down (0), judged by its thermal zone.
+# TYPE jetson_gpu_powered gauge
+jetson_gpu_powered 1
+# HELP jetson_info Jetson board identity; always 1.
+# TYPE jetson_info gauge
+jetson_info{l4t="36.4.3",model="NVIDIA Jetson AGX Orin Developer Kit",module="p3701-0005",soc="tegra234"} 1
+# HELP jetson_power_amperes Current of a power rail.
+# TYPE jetson_power_amperes gauge
+jetson_power_amperes{rail="VDDQ_VDD2_1V8AO",sensor="ina3221"} 0.1
+jetson_power_amperes{rail="VDD_CPU_CV",sensor="ina3221"} 0.1
+jetson_power_amperes{rail="VDD_GPU_SOC",sensor="ina3221"} 0.22
+jetson_power_amperes{rail="VIN_SYS_5V0",sensor="ina3221"} 0.92
+# HELP jetson_power_mode_info The active nvpmodel power mode; always 1.
+# TYPE jetson_power_mode_info gauge
+jetson_power_mode_info{mode="MAXN"} 1
+# HELP jetson_power_volts Voltage of a power rail.
+# TYPE jetson_power_volts gauge
+jetson_power_volts{rail="VDDQ_VDD2_1V8AO",sensor="ina3221"} 5.08
+jetson_power_volts{rail="VDD_CPU_CV",sensor="ina3221"} 19.984
+jetson_power_volts{rail="VDD_GPU_SOC",sensor="ina3221"} 19.992
+jetson_power_volts{rail="VIN_SYS_5V0",sensor="ina3221"} 5.072
+# HELP jetson_power_watts Power of a rail. Rails overlap and don't cover the whole board, so their sum is not a total.
+# TYPE jetson_power_watts gauge
+jetson_power_watts{rail="VDDQ_VDD2_1V8AO",sensor="ina3221"} 0.508
+jetson_power_watts{rail="VDD_CPU_CV",sensor="ina3221"} 1.9984000000000002
+jetson_power_watts{rail="VDD_GPU_SOC",sensor="ina3221"} 4.39824
+jetson_power_watts{rail="VIN_SYS_5V0",sensor="ina3221"} 4.66624
+# HELP jetson_temperature_celsius Temperature of a thermal zone.
+# TYPE jetson_temperature_celsius gauge
+jetson_temperature_celsius{zone="cpu"} 38.718
+jetson_temperature_celsius{zone="gpu"} 35
+jetson_temperature_celsius{zone="soc0"} 36.156
+jetson_temperature_celsius{zone="soc1"} 36.875
+jetson_temperature_celsius{zone="soc2"} 35.125
+jetson_temperature_celsius{zone="tj"} 39.187

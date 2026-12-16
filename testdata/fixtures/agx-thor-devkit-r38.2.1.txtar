@@ -1,0 +1,107 @@
+-- sys/class/thermal/thermal_zone0/type --
+tj-thermal
+-- sys/class/thermal/thermal_zone0/temp --
+42062
+-- sys/class/thermal/thermal_zone1/type --
+gpu-thermal
+-- sys/class/thermal/thermal_zone1/temp --
+41062
+-- sys/class/thermal/thermal_zone2/type --
+cpu-thermal
+-- sys/class/thermal/thermal_zone2/temp --
+41968
+-- sys/class/thermal/thermal_zone3/type --
+soc012-thermal
+-- sys/class/thermal/thermal_zone3/temp --
+39906
+-- sys/class/thermal/thermal_zone4/type --
+soc345-thermal
+-- sys/class/thermal/thermal_zone4/temp --
+38812
+-- sys/class/hwmon/hwmon0/name --
+nvme
+-- sys/class/hwmon/hwmon1/name --
+pwmfan
+-- sys/class/hwmon/hwmon1/pwm1 --
+82
+-- sys/class/hwmon/hwmon2/name --
+pwm_tach
+-- sys/class/hwmon/hwmon2/rpm --
+1835
+-- sys/class/hwmon/hwmon3/name --
+tmp451
+-- sys/class/hwmon/hwmon4/name --
+ina238
+-- sys/class/hwmon/hwmon4/label --
+VIN
+-- sys/class/hwmon/hwmon4/in1_input --
+27968
+-- sys/class/hwmon/hwmon4/curr1_input --
+1220
+-- sys/class/hwmon/hwmon4/power1_input --
+34210000
+-- sys/class/hwmon/hwmon5/name --
+ina3221
+-- sys/class/hwmon/hwmon5/in1_label --
+VDD_GPU
+-- sys/class/hwmon/hwmon5/in2_label --
+VDD_CPU_SOC_MSS
+-- sys/class/hwmon/hwmon5/in3_label --
+VIN_SYS_5V0
+-- sys/class/hwmon/hwmon5/in7_label --
+sum of shunt voltages
+-- sys/class/hwmon/hwmon5/in1_input --
+19768
+-- sys/class/hwmon/hwmon5/in2_input --
+19760
+-- sys/class/hwmon/hwmon5/in3_input --
+5072
+-- sys/class/hwmon/hwmon5/in4_input --
+640
+-- sys/class/hwmon/hwmon5/in5_input --
+1000
+-- sys/class/hwmon/hwmon5/in6_input --
+2720
+-- sys/class/hwmon/hwmon5/in7_input --
+2040
+-- sys/class/hwmon/hwmon5/curr1_input --
+320
+-- sys/class/hwmon/hwmon5/curr2_input --
+500
+-- sys/class/hwmon/hwmon5/curr3_input --
+1360
+-- sys/class/hwmon/hwmon5/curr4_input --
+880
+-- sys/class/hwmon/hwmon6/name --
+soctherm_oc
+-- sys/class/devfreq/8188050000.vic/cur_freq --
+1107000000
+-- sys/class/devfreq/8188050000.vic/min_freq --
+54000000
+-- sys/class/devfreq/8188050000.vic/max_freq --
+1107000000
+-- sys/class/devfreq/gpu-gpc-0/cur_freq --
+1386000000
+-- sys/class/devfreq/gpu-gpc-0/min_freq --
+1386000000
+-- sys/class/devfreq/gpu-gpc-0/max_freq --
+1386000000
+-- sys/class/devfreq/gpu-nvd-0/cur_freq --
+1557000000
+-- sys/class/devfreq/gpu-nvd-0/min_freq --
+1557000000
+-- sys/class/devfreq/gpu-nvd-0/max_freq --
+1557000000
+-- sys/firmware/devicetree/base/model --
+NVIDIA Jetson AGX Thor Developer Kit
+-- sys/firmware/devicetree/base/compatible --
+nvidia,p4071-0000+p3834-0008
+nvidia,p3834-0008
+nvidia,tegra264
+-- var/lib/nvpmodel/status --
+pmode:0001
+-- etc/nv_tegra_release --
+# R38 (release), REVISION: 2.1, GCID: 42061081, BOARD: generic, EABI: aarch64, DATE: Wed Sep 10 19:49:31 UTC 2025
+-- etc/nvpmodel.conf --
+< POWER_MODEL ID=0 NAME=MAXN >
+< POWER_MODEL ID=1 NAME=120W >

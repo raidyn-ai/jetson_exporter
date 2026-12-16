@@ -1,0 +1,78 @@
+# Release configuration: binaries, a Debian package for Jetson (arm64) and a multi-arch image on GHCR.
+# Local check: go run github.com/goreleaser/goreleaser/v2@latest release --snapshot --clean
+version: 2
+
+project_name: jetson_exporter
+
+before:
+  hooks:
+    - go mod tidy
+
+# Two builds of the same program, so the Debian package can be arm64 only (every Jetson is arm64; the amd64 build is
+# for development and tests against recorded fixtures).
+builds:
+  - &build
+    id: jetson
+    main: ./cmd/jetson_exporter
+    binary: jetson_exporter
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w
+      - -X github.com/prometheus/common/version.Version={{ .Version }}
+      - -X github.com/prometheus/common/version.Revision={{ .FullCommit }}
+      - -X github.com/prometheus/common/version.Branch={{ .Branch }}
+      - -X github.com/prometheus/common/version.BuildDate={{ .Date }}
+  - <<: *build
+    id: dev
+    goarch: [amd64]
+
+archives:
+  - ids: [jetson, dev]
+    formats: [tar.gz]
+    files: [LICENSE, README.md, packaging/jetson_exporter.service]
+
+nfpms:
+  - ids: [jetson]
+    # Debian package names may not contain "_" (dpkg refuses them); the binary, service and user keep jetson_exporter.
+    package_name: jetson-exporter
+    file_name_template: "jetson-exporter_{{ .Version }}_{{ .Arch }}"
+    vendor: Raidyn
+    maintainer: Raidyn
+    homepage: https://github.com/raidyn-ai/jetson_exporter
+    license: Apache-2.0
+    description: Prometheus exporter for NVIDIA Jetson hardware metrics (GPU, temperatures, power, fan, engines).
+    formats: [deb]
+    bindir: /usr/bin
+    contents:
+      - src: packaging/jetson_exporter.service
+        dst: /lib/systemd/system/jetson_exporter.service
+    scripts:
+      postinstall: packaging/postinstall.sh
+      preremove: packaging/preremove.sh
+
+dockers_v2:
+  - ids: [jetson, dev]
+    images: [ghcr.io/raidyn-ai/jetson_exporter]
+    # Pre-releases (v1.2.0-rc.1) don't move latest.
+    tags: ["{{ .Version }}", "{{ if not .Prerelease }}latest{{ end }}"]
+    platforms: [linux/amd64, linux/arm64]
+    labels:
+      org.opencontainers.image.source: https://github.com/raidyn-ai/jetson_exporter
+      org.opencontainers.image.licenses: Apache-2.0
+      org.opencontainers.image.version: "{{ .Version }}"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  github:
+    owner: raidyn-ai
+    name: jetson_exporter
+
+changelog:
+  use: git

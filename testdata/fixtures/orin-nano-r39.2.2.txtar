@@ -1,0 +1,126 @@
+-- sys/class/thermal/thermal_zone0/type --
+cpu-thermal
+-- sys/class/thermal/thermal_zone0/temp --
+46093
+-- sys/class/thermal/thermal_zone1/type --
+gpu-thermal
+-- sys/class/thermal/thermal_zone1/temp --
+47562
+-- sys/class/thermal/thermal_zone2/type --
+soc0-thermal
+-- sys/class/thermal/thermal_zone2/temp --
+46125
+-- sys/class/thermal/thermal_zone3/type --
+soc1-thermal
+-- sys/class/thermal/thermal_zone3/temp --
+47562
+-- sys/class/thermal/thermal_zone4/type --
+soc2-thermal
+-- sys/class/thermal/thermal_zone4/temp --
+44656
+-- sys/class/thermal/thermal_zone5/type --
+tj-thermal
+-- sys/class/thermal/thermal_zone5/temp --
+47812
+-- sys/class/hwmon/hwmon0/name --
+pwmfan
+-- sys/class/hwmon/hwmon0/pwm1 --
+63
+-- sys/class/hwmon/hwmon1/name --
+nvme
+-- sys/class/hwmon/hwmon2/name --
+pwm_tach
+-- sys/class/hwmon/hwmon2/rpm --
+1175
+-- sys/class/hwmon/hwmon3/name --
+ina3221
+-- sys/class/hwmon/hwmon3/in1_label --
+VDD_IN
+-- sys/class/hwmon/hwmon3/in2_label --
+VDD_CPU_GPU_CV
+-- sys/class/hwmon/hwmon3/in3_label --
+VDD_SOC
+-- sys/class/hwmon/hwmon3/in7_label --
+sum of shunt voltages
+-- sys/class/hwmon/hwmon3/in1_input --
+4960
+-- sys/class/hwmon/hwmon3/in2_input --
+4952
+-- sys/class/hwmon/hwmon3/in3_input --
+4960
+-- sys/class/hwmon/hwmon3/in4_input --
+5640
+-- sys/class/hwmon/hwmon3/in5_input --
+840
+-- sys/class/hwmon/hwmon3/in6_input --
+1760
+-- sys/class/hwmon/hwmon3/in7_input --
+10160
+-- sys/class/hwmon/hwmon3/curr1_input --
+1128
+-- sys/class/hwmon/hwmon3/curr2_input --
+168
+-- sys/class/hwmon/hwmon3/curr3_input --
+352
+-- sys/class/hwmon/hwmon3/curr4_input --
+1976
+-- sys/class/hwmon/hwmon4/name --
+soctherm_oc
+-- sys/class/devfreq/15340000.vic/cur_freq --
+435200000
+-- sys/class/devfreq/15340000.vic/min_freq --
+115200000
+-- sys/class/devfreq/15340000.vic/max_freq --
+435200000
+-- sys/class/devfreq/15380000.nvjpg/cur_freq --
+499200000
+-- sys/class/devfreq/15380000.nvjpg/min_freq --
+115200000
+-- sys/class/devfreq/15380000.nvjpg/max_freq --
+499200000
+-- sys/class/devfreq/15480000.nvdec/cur_freq --
+524800000
+-- sys/class/devfreq/15480000.nvdec/min_freq --
+115200000
+-- sys/class/devfreq/15480000.nvdec/max_freq --
+524800000
+-- sys/class/devfreq/15540000.nvjpg/cur_freq --
+499200000
+-- sys/class/devfreq/15540000.nvjpg/min_freq --
+115200000
+-- sys/class/devfreq/15540000.nvjpg/max_freq --
+499200000
+-- sys/class/devfreq/15a50000.ofa/cur_freq --
+537600000
+-- sys/class/devfreq/15a50000.ofa/min_freq --
+115200000
+-- sys/class/devfreq/15a50000.ofa/max_freq --
+537600000
+-- sys/class/devfreq/17000000.gpu/cur_freq --
+306000000
+-- sys/class/devfreq/17000000.gpu/min_freq --
+306000000
+-- sys/class/devfreq/17000000.gpu/max_freq --
+918000000
+-- sys/class/devfreq/17000000.gpu/device/load --
+0
+-- sys/class/devfreq/bwmgr/cur_freq --
+2133000000
+-- sys/class/devfreq/bwmgr/min_freq --
+204000000
+-- sys/class/devfreq/bwmgr/max_freq --
+3199000000
+-- sys/firmware/devicetree/base/model --
+NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+-- sys/firmware/devicetree/base/compatible --
+nvidia,p3768-0000+p3767-0005-super
+nvidia,p3767-0005
+nvidia,tegra234
+-- var/lib/nvpmodel/status --
+pmode:0001
+-- etc/nv_tegra_release --
+# R39 (release), REVISION: 2.2, GCID: 48648412, BOARD: generic, EABI: aarch64, DATE: Fri Nov 13 07:17:33 AM UTC 2026
+-- etc/nvpmodel.conf --
+< POWER_MODEL ID=0 NAME=15W >
+< POWER_MODEL ID=1 NAME=25W >
+< POWER_MODEL ID=2 NAME=MAXN_SUPER >

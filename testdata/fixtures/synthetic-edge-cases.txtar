@@ -1,0 +1,64 @@
+Hand-written Thor-like board with the edge cases the device fixtures don't have: two zones of the same type, a
+powered-down GPU (EAGAIN) without a load file, "NC" and duplicate rail labels, a missing current reading, two devices of
+the same engine, and a device-tree model ending in a NUL byte (captured as an extra newline).
+-- sys/class/thermal/thermal_zone0/type --
+soc0-thermal
+-- sys/class/thermal/thermal_zone0/temp --
+40000
+-- sys/class/thermal/thermal_zone1/type --
+soc0-thermal
+-- sys/class/thermal/thermal_zone1/temp --
+41000
+-- sys/class/thermal/thermal_zone2/type --
+gpu-thermal
+-- sys/class/thermal/thermal_zone2/temp.errno --
+EAGAIN
+-- sys/class/hwmon/hwmon0/name --
+ina3221
+-- sys/class/hwmon/hwmon0/in1_label --
+VDD_GPU
+-- sys/class/hwmon/hwmon0/in1_input --
+19760
+-- sys/class/hwmon/hwmon0/curr1_input --
+320
+-- sys/class/hwmon/hwmon0/in2_label --
+NC
+-- sys/class/hwmon/hwmon0/in2_input --
+0
+-- sys/class/hwmon/hwmon0/curr2_input --
+0
+-- sys/class/hwmon/hwmon0/in3_label --
+VDD_SOC
+-- sys/class/hwmon/hwmon0/in3_input --
+5000
+-- sys/class/hwmon/hwmon0/in7_label --
+sum of shunt voltages
+-- sys/class/hwmon/hwmon1/name --
+ina3221
+-- sys/class/hwmon/hwmon1/in1_label --
+NC
+-- sys/class/hwmon/hwmon1/in2_label --
+VDD_GPU
+-- sys/class/hwmon/hwmon1/in2_input --
+1000
+-- sys/class/hwmon/hwmon1/curr2_input --
+1000
+-- sys/class/devfreq/gpu-gpc-0/cur_freq --
+1575000000
+-- sys/class/devfreq/gpu-gpc-0/min_freq --
+315000000
+-- sys/class/devfreq/gpu-gpc-0/max_freq --
+1575000000
+-- sys/class/devfreq/15380000.nvjpg/cur_freq --
+499200000
+-- sys/class/devfreq/15540000.nvjpg/cur_freq --
+499200000
+-- sys/firmware/devicetree/base/model --
+NVIDIA Jetson AGX Thor Developer Kit
+
+-- sys/firmware/devicetree/base/compatible --
+nvidia,p4071-0000+p3834-0008
+nvidia,p3834-0008
+nvidia,tegra264
+-- etc/nv_tegra_release --
+# R38 (release), REVISION: 2.1, GCID: 42061081, BOARD: generic, EABI: aarch64, DATE: Wed Sep 10 19:49:31 UTC 2025
