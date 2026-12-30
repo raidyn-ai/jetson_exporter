@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/ebitengine/purego v0.11.3
 	github.com/prometheus/client_golang v1.25.0
-	github.com/prometheus/common v0.74.0
+	github.com/prometheus/common v0.75.0
 	golang.org/x/tools v0.54.0
 )
 
